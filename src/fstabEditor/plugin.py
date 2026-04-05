@@ -1,5 +1,3 @@
-from __future__ import print_function
-from __future__ import absolute_import
 #
 #  fstabeditor
 #
@@ -25,8 +23,8 @@ from __future__ import absolute_import
 #  distributed other than under the conditions noted above.
 #
 
-from Components.config import config, ConfigText, ConfigNumber, ConfigSelection, NoSave, getConfigListEntry
-from Components.ActionMap import *
+from Components.config import ConfigText, ConfigNumber, ConfigSelection, NoSave, getConfigListEntry
+from Components.ActionMap import HelpableActionMap
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
 from Components.MenuList import MenuList
@@ -38,7 +36,7 @@ from Screens.MessageBox import MessageBox
 from Screens.Screen import Screen
 from Tools.Directories import fileExists
 from .dirSelect import dirSelectDlg
-from enigma import RT_HALIGN_LEFT, RT_HALIGN_RIGHT, eListboxPythonMultiContent, gFont
+from enigma import RT_HALIGN_RIGHT, eListboxPythonMultiContent, gFont
 import os
 
 #global vars
@@ -245,7 +243,7 @@ class fstabEditorScreen(ConfigListScreen, Screen, HelpableScreen):
 
 	def checkEntry(self):
 		if self.devicename.value == "" or self.mountpoint.value == "":
-			error = self.session.open(MessageBox, _("Please enter a value for every input field"), MessageBox.TYPE_ERROR, timeout=10)
+			self.session.open(MessageBox, _("Please enter a value for every input field"), MessageBox.TYPE_ERROR, timeout=10)
 		else:
 			self.saveEntry()
 
