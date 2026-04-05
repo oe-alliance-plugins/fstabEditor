@@ -1,0 +1,19 @@
+{
+  "branch": "main",
+  "depends_recipe": "",
+  "description_control": "Editor for fstab",
+  "description_recipe": "Editor for fstab",
+  "history_source_dir": "fstabeditor",
+  "internal_package_name": "enigma2-plugin-extensions-fstabeditor",
+  "module_dir_name": "fstabEditor",
+  "output_subdir": "fstabeditor",
+  "package_name": "enigma2-plugin-extensions-fstabeditor",
+  "plugin_src_rel": "fstabeditor",
+  "python_package": "fstabEditor",
+  "rdepends_recipe": "",
+  "replaces": "",
+  "repo_name": "fstabEditor",
+  "rrecommends": "",
+  "rreplaces": "",
+  "selected_from_plugin_list": true
+}
