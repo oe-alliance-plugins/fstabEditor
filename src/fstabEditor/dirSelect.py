@@ -13,13 +13,13 @@
 #from __init__ import _
 
 from __future__ import print_function
-from Screens.Screen import Screen
-
+from os.path import dirname, join, normpath
 from Components.ActionMap import ActionMap
-from Components.Pixmap import Pixmap
-from Components.Label import Label
 from Components.Button import Button
 from Components.FileList import FileList
+from Components.Label import Label
+from Components.Pixmap import Pixmap
+from Screens.Screen import Screen
 
 
 class dirSelectDlg(Screen):  # 90,140
@@ -63,50 +63,32 @@ class dirSelectDlg(Screen):  # 90,140
 		self.onLayoutFinish.append(self.setStartDir)
 
 	def setStartDir(self):
-		if self["filelist"].canDescent():
-			self["filelist"].descent()
-		self.CurrentDirectory = self["filelist"].getCurrentDirectory()
-		self.instance.setTitle(self.CurrentDirectory)
-		self.setPathName()
+		self.ok()
 
 	def updatePathName(self):
-		print(self["filelist"].getFilename())
-		try:
-			len(self["filelist"].getFilename())
-		except TypeError:
-			pass
-		else:
-			if len(self["filelist"].getFilename()) > len(self.CurrentDirectory):
-				self.setPathName()
-			elif self.showFilesBoolean:
-				self.setPathName()
-			else:
-				self["ButtonGreentext"].hide()
-				self["ButtonGreen"].hide()
-		self.instance.setTitle(self.CurrentDirectory)
+		self.CurrentDirectory = self["filelist"].getCurrentDirectory()
+		self.instance.setTitle(self.CurrentDirectory or _("List of Storage Devices"))
+		self.setPathName()
 
 	def setPathName(self):
-		if self.showFilesBoolean and self["filelist"].canDescent() is False:
-			self.epath = self.CurrentDirectory + self["filelist"].getFilename()
+		fileName = self["filelist"].getFilename()
+		self.epath = None
+		if fileName:
+			path = normpath(join(self.CurrentDirectory or "", fileName))
+			if self.showFilesBoolean or not self.CurrentDirectory or path != dirname(normpath(self.CurrentDirectory)):
+				self.epath = path
+		if self.epath:
+			self["ButtonGreentext"].setText(f"{_('select:')} {self.epath}")
+			self["ButtonGreentext"].show()
+			self["ButtonGreen"].show()
 		else:
-			self.epath = self["filelist"].getFilename()
-		print(self.epath)
-		if len(self.epath) > 1 and self.epath.endswith('/'):
-			self.epath = self.epath[:-1]
-		self["ButtonGreentext"].setText(_("select:") + " " + self.epath)
-		self["ButtonGreentext"].show()
-		self["ButtonGreen"].show()
+			self["ButtonGreentext"].hide()
+			self["ButtonGreen"].hide()
 
 	def ok(self):
 		if self["filelist"].canDescent():
 			self["filelist"].descent()
-			if len(self["filelist"].getFilename()) > len(self["filelist"].getCurrentDirectory()):
-				self.setPathName()
-			else:
-				self["ButtonGreentext"].hide()
-				self["ButtonGreen"].hide()
-			self.CurrentDirectory = self["filelist"].getCurrentDirectory()
-			self.instance.setTitle(self.CurrentDirectory)
+		self.updatePathName()
 
 	def up(self):
 		self["filelist"].up()
@@ -131,4 +113,6 @@ class dirSelectDlg(Screen):  # 90,140
 		self.close(False)
 
 	def green(self):
-		self.close(self.epath)
+		self.updatePathName()
+		if self.epath:
+			self.close(self.epath)
